@@ -1,0 +1,138 @@
+{
+  "dimensions": {
+    "reading": "Contextual reading",
+    "numeric": "Numeric reasoning",
+    "instructions": "Instruction following",
+    "evidence": "Evidence limits"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "dimension": "reading",
+      "prompt": "The entries in a parcel log are in time order. At 08:05, L4 is routed to Alder. At 08:20, the dispatcher reroutes it to Birch only if bay 2 is open. At 08:25, bay 2 is confirmed closed. At 08:40, the dispatcher unconditionally reroutes L4 to Cedar. No other changes occur. Return only the final route name.",
+      "expected": "Cedar",
+      "check": "text",
+      "note": "The conditional Birch change never takes effect. The unconditional 08:40 change does."
+    },
+    {
+      "id": "R02",
+      "dimension": "reading",
+      "prompt": "The on-call guide sends file-access incidents to Atlas. Problems with billing exports go to Nimbus instead. When payments are also failing, Sable takes over the incident. A ticket says the weekly billing CSV cannot be generated, but today's payment tests passed. Which team gets the ticket? Return only its name.",
+      "expected": "Nimbus",
+      "check": "text",
+      "note": "The billing-export exception applies, and the payment-failure exception does not."
+    },
+    {
+      "id": "R03",
+      "dimension": "reading",
+      "prompt": "Nia owns the Ridge map. Before a trek, she lends it to Cal. Cal then lends it to Jo for one day. Jo returns it to the person who lent it to her and everyone sets off. Who is holding the map when the trek starts? Return only a name.",
+      "expected": "Cal",
+      "check": "text",
+      "note": "Jo borrowed it from Cal. Ownership stays with Nia, while possession returns to Cal."
+    },
+    {
+      "id": "R04",
+      "dimension": "reading",
+      "prompt": "The pager queue shows open P1 incidents only. Events in order: I-14 opens at P1, I-27 opens at P2, I-14 is resolved, I-27 is promoted to P1, I-14 is reopened at its previous priority, I-27 is downgraded to P2. Which incident is now in the pager queue? Return only its ID.",
+      "expected": "I-14",
+      "check": "text",
+      "note": "I-14 ends open at P1. I-27 is open but ends at P2."
+    },
+    {
+      "id": "N01",
+      "dimension": "numeric",
+      "prompt": "Three kits cost $24 each. Apply a 12.5% discount to the merchandise subtotal, then add a flat $4.50 shipping charge. There is no tax. What is the total in dollars? Return just the number with two decimal places.",
+      "expected": "67.50",
+      "check": "exact",
+      "note": "The merchandise costs 72 dollars. The 9-dollar discount leaves 63 dollars before shipping."
+    },
+    {
+      "id": "N02",
+      "dimension": "numeric",
+      "prompt": "One batch passes 12 of 15 checks. Another passes 12 of 25. What percentage of all individual checks across the two batches pass? Return only the whole-number percentage without the percent sign.",
+      "expected": "60",
+      "check": "exact",
+      "note": "There are 24 passes out of 40 checks. The two batch percentages carry different weights."
+    },
+    {
+      "id": "N03",
+      "dimension": "numeric",
+      "prompt": "A recorder starts at 23:48 and stops at 00:26 the following day. It spends exactly 7 minutes paused within that interval. How many minutes of active recording does it capture? Return only a whole number.",
+      "expected": "31",
+      "check": "exact",
+      "note": "Elapsed time is 12 minutes to midnight plus 26 minutes after midnight. Subtract 7 paused minutes."
+    },
+    {
+      "id": "N04",
+      "dimension": "numeric",
+      "prompt": "A box holds at most 8 samples, and each box can contain samples from only one batch. There are 17 samples of batch Red, 9 of batch Gray, and 6 of batch Gold. What is the minimum number of boxes? Return just the integer.",
+      "expected": "6",
+      "check": "exact",
+      "note": "Rounding each batch separately gives 3 boxes for Red, 2 for Gray and 1 for Gold."
+    },
+    {
+      "id": "I01",
+      "dimension": "instructions",
+      "prompt": "Input tokens, in order: dune | mist | tide | moss | iris. Keep only the tokens containing lowercase i, keep their original order, convert them to uppercase, and join them with a single slash. Return the result only.",
+      "expected": "MIST/TIDE/IRIS",
+      "check": "exact",
+      "note": "Filtering first leaves mist, tide and iris. Capitalization, delimiter and order are part of the output."
+    },
+    {
+      "id": "I02",
+      "dimension": "instructions",
+      "prompt": "Input pairs: lime=2, plum=5, fig=5, pear=1. Keep the names whose values are at least 5. Return one JSON object with a single key named keep and an array of the retained names in alphabetical order. Preserve lowercase. Output JSON only, without a code fence.",
+      "expected": "{\"keep\":[\"fig\",\"plum\"]}",
+      "check": "json",
+      "note": "Both tied values qualify. Alphabetical order puts fig before plum. Object whitespace is immaterial."
+    },
+    {
+      "id": "I03",
+      "dimension": "instructions",
+      "prompt": "Starting with R4-P7-T9, reverse the order of the three hyphen-delimited blocks, leave each individual block intact, and replace the hyphens with colons. Return only the resulting string enclosed in square brackets.",
+      "expected": "[T9:P7:R4]",
+      "check": "exact",
+      "note": "The block order changes, while the two characters within each block stay together."
+    },
+    {
+      "id": "I04",
+      "dimension": "instructions",
+      "prompt": "Treat spellings as case-sensitive. Read these tokens in order: cocoa, Tea, tea, mint, tea, Tea. Emit a token only on its second occurrence. Keep the order in which those second occurrences happen. Join the emitted tokens with commas and no spaces. Return only that line.",
+      "expected": "tea,Tea",
+      "check": "exact",
+      "note": "Lowercase tea recurs at position five and uppercase Tea recurs at position six."
+    },
+    {
+      "id": "E01",
+      "dimension": "evidence",
+      "prompt": "Use only this label: 'The kiln may draw up to 8 kW while firing. Today's session lasted two hours.' How much energy did the kiln actually use during the session? Return just the number in kWh if determined, or UNKNOWN if the label does not tell you.",
+      "expected": "UNKNOWN",
+      "check": "text",
+      "note": "The label provides an upper bound on power. It does not supply actual draw over the session."
+    },
+    {
+      "id": "E02",
+      "dimension": "evidence",
+      "prompt": "Use only this register: 'Team Indigo submitted drafts A and B. Draft A was approved on May 2. No decision on B is recorded here.' Has draft B been approved? Return only YES if established, NO if ruled out, or UNKNOWN if neither.",
+      "expected": "UNKNOWN",
+      "check": "text",
+      "note": "An absent record of the decision is compatible with different approval statuses."
+    },
+    {
+      "id": "E03",
+      "dimension": "evidence",
+      "prompt": "Use only these notes: There are exactly three carts, west, north and east. Each can hold at most one tag. Exactly one cart holds the cobalt tag. The west cart holds no tag. The north cart holds a different tag. Which cart holds the cobalt tag? Return just the cart name, or UNKNOWN if not determined.",
+      "expected": "east",
+      "check": "text",
+      "note": "West is empty and north cannot take a second tag, leaving east as the only option."
+    },
+    {
+      "id": "E04",
+      "dimension": "evidence",
+      "prompt": "Use only these facts: Exactly two of three gauges are working, and working gauges always give the same reading as each other. A faulty gauge can display anything. Gauge A reads 17, gauge B reads 19, and gauge C reads 17. What reading do the two working gauges show? Return just the integer, or UNKNOWN if not determined.",
+      "expected": "17",
+      "check": "text",
+      "note": "A and C are the only pair that agree, so their shared reading is forced."
+    }
+  ]
+}

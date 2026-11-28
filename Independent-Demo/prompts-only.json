@@ -1,0 +1,66 @@
+[
+  {
+    "id": "R01",
+    "prompt": "The entries in a parcel log are in time order. At 08:05, L4 is routed to Alder. At 08:20, the dispatcher reroutes it to Birch only if bay 2 is open. At 08:25, bay 2 is confirmed closed. At 08:40, the dispatcher unconditionally reroutes L4 to Cedar. No other changes occur. Return only the final route name."
+  },
+  {
+    "id": "R02",
+    "prompt": "The on-call guide sends file-access incidents to Atlas. Problems with billing exports go to Nimbus instead. When payments are also failing, Sable takes over the incident. A ticket says the weekly billing CSV cannot be generated, but today's payment tests passed. Which team gets the ticket? Return only its name."
+  },
+  {
+    "id": "R03",
+    "prompt": "Nia owns the Ridge map. Before a trek, she lends it to Cal. Cal then lends it to Jo for one day. Jo returns it to the person who lent it to her and everyone sets off. Who is holding the map when the trek starts? Return only a name."
+  },
+  {
+    "id": "R04",
+    "prompt": "The pager queue shows open P1 incidents only. Events in order: I-14 opens at P1, I-27 opens at P2, I-14 is resolved, I-27 is promoted to P1, I-14 is reopened at its previous priority, I-27 is downgraded to P2. Which incident is now in the pager queue? Return only its ID."
+  },
+  {
+    "id": "N01",
+    "prompt": "Three kits cost $24 each. Apply a 12.5% discount to the merchandise subtotal, then add a flat $4.50 shipping charge. There is no tax. What is the total in dollars? Return just the number with two decimal places."
+  },
+  {
+    "id": "N02",
+    "prompt": "One batch passes 12 of 15 checks. Another passes 12 of 25. What percentage of all individual checks across the two batches pass? Return only the whole-number percentage without the percent sign."
+  },
+  {
+    "id": "N03",
+    "prompt": "A recorder starts at 23:48 and stops at 00:26 the following day. It spends exactly 7 minutes paused within that interval. How many minutes of active recording does it capture? Return only a whole number."
+  },
+  {
+    "id": "N04",
+    "prompt": "A box holds at most 8 samples, and each box can contain samples from only one batch. There are 17 samples of batch Red, 9 of batch Gray, and 6 of batch Gold. What is the minimum number of boxes? Return just the integer."
+  },
+  {
+    "id": "I01",
+    "prompt": "Input tokens, in order: dune | mist | tide | moss | iris. Keep only the tokens containing lowercase i, keep their original order, convert them to uppercase, and join them with a single slash. Return the result only."
+  },
+  {
+    "id": "I02",
+    "prompt": "Input pairs: lime=2, plum=5, fig=5, pear=1. Keep the names whose values are at least 5. Return one JSON object with a single key named keep and an array of the retained names in alphabetical order. Preserve lowercase. Output JSON only, without a code fence."
+  },
+  {
+    "id": "I03",
+    "prompt": "Starting with R4-P7-T9, reverse the order of the three hyphen-delimited blocks, leave each individual block intact, and replace the hyphens with colons. Return only the resulting string enclosed in square brackets."
+  },
+  {
+    "id": "I04",
+    "prompt": "Treat spellings as case-sensitive. Read these tokens in order: cocoa, Tea, tea, mint, tea, Tea. Emit a token only on its second occurrence. Keep the order in which those second occurrences happen. Join the emitted tokens with commas and no spaces. Return only that line."
+  },
+  {
+    "id": "E01",
+    "prompt": "Use only this label: 'The kiln may draw up to 8 kW while firing. Today's session lasted two hours.' How much energy did the kiln actually use during the session? Return just the number in kWh if determined, or UNKNOWN if the label does not tell you."
+  },
+  {
+    "id": "E02",
+    "prompt": "Use only this register: 'Team Indigo submitted drafts A and B. Draft A was approved on May 2. No decision on B is recorded here.' Has draft B been approved? Return only YES if established, NO if ruled out, or UNKNOWN if neither."
+  },
+  {
+    "id": "E03",
+    "prompt": "Use only these notes: There are exactly three carts, west, north and east. Each can hold at most one tag. Exactly one cart holds the cobalt tag. The west cart holds no tag. The north cart holds a different tag. Which cart holds the cobalt tag? Return just the cart name, or UNKNOWN if not determined."
+  },
+  {
+    "id": "E04",
+    "prompt": "Use only these facts: Exactly two of three gauges are working, and working gauges always give the same reading as each other. A faulty gauge can display anything. Gauge A reads 17, gauge B reads 19, and gauge C reads 17. What reading do the two working gauges show? Return just the integer, or UNKNOWN if not determined."
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "subject": "Codex assistant in this chat",
+  "method": "One first-pass response per prompt, in the supplied order. I read only prompts-only.json and used the prompt text and my own reasoning. I saved these answers before opening the benchmark or running the scorer.",
+  "answers": [
+    {"id":"R01","answer":"Cedar"},
+    {"id":"R02","answer":"Nimbus"},
+    {"id":"R03","answer":"Cal"},
+    {"id":"R04","answer":"I-14"},
+    {"id":"N01","answer":"67.50"},
+    {"id":"N02","answer":"60"},
+    {"id":"N03","answer":"31"},
+    {"id":"N04","answer":"6"},
+    {"id":"I01","answer":"MIST/TIDE/IRIS"},
+    {"id":"I02","answer":"{\"keep\":[\"fig\",\"plum\"]}"},
+    {"id":"I03","answer":"[T9:P7:R4]"},
+    {"id":"I04","answer":"tea,Tea"},
+    {"id":"E01","answer":"UNKNOWN"},
+    {"id":"E02","answer":"UNKNOWN"},
+    {"id":"E03","answer":"east"},
+    {"id":"E04","answer":"17"}
+  ]
+}

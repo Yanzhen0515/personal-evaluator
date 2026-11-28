@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First-pass scoring report | Personal Evaluator</title><style>
+:root {color-scheme:light;--ink:#16303a;--muted:#496068;--line:#cddbd7;--green:#11645a;--pale:#f0f6f3}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {margin:0;color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif;background:#fff}
+main {max-width:1000px;margin:0 auto;padding:0 40px 50px}
+.mast {border-top:5px solid var(--green);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;color:var(--muted);font-size:.89rem}
+.mast strong {color:var(--ink);font-weight:650}
+h1,h2,h3,p,dl,dd,figure {margin:0}
+h1,h2,h3 {line-height:1.2}
+h1 {font-size:clamp(2.35rem,5.6vw,3.65rem);letter-spacing:-.05em;font-weight:650}
+h2 {font-size:clamp(1.7rem,3.6vw,2.25rem);letter-spacing:-.035em;font-weight:650}
+h3 {font-size:1.18rem;letter-spacing:-.018em;font-weight:650}
+a {color:var(--green);text-decoration-color:#80a9a1;text-underline-offset:3px}
+a:hover,a:focus-visible {text-decoration-thickness:2px;color:#06473f}
+.overview {padding:37px 0 27px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:end}
+.project {color:var(--green);font-size:.9rem;font-weight:650;margin-bottom:7px}
+.subtitle {margin-top:9px;color:var(--muted);font-size:1.15rem}
+.metric {border-left:1px solid var(--line);padding-left:27px;white-space:nowrap}
+.metric strong {font:650 2.7rem/1.15 "Segoe UI",Arial,sans-serif;letter-spacing:-.045em;display:block}
+.metric span,.dim-score small {color:var(--muted);font-size:.87rem;display:block;font-weight:400;letter-spacing:0}
+.summary-grid {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr);gap:clamp(22px,3.2vw,36px);align-items:center}
+.print-grid {display:none}
+.radar {min-width:0}
+.radar a {display:block}
+.radar figcaption {color:var(--muted);font-size:.88rem;margin-top:6px;text-align:center}
+.item-chart {border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:15px}
+.item-chart summary {padding:10px 3px;color:var(--green);cursor:pointer;font-weight:650;font-size:.95rem}
+.item-chart summary:focus-visible {outline:2px solid var(--green);outline-offset:2px}
+.item-chart[open] {padding-bottom:10px}
+.item-chart figure {max-width:800px;margin:0 auto}
+.chart-link {font-size:.9rem;display:inline-block;margin-top:6px}
+figure img {width:100%;height:auto;display:block;border-radius:5px}
+.notes {display:grid;grid-template-columns:1fr 1fr;gap:12px 37px;margin:26px 0 16px}
+.side-notes {grid-template-columns:1fr;gap:20px;margin:0}
+.notes p {color:var(--muted);font-size:.98rem}
+.notes h2 {font-size:1.04rem;font-weight:700;letter-spacing:0;margin:0 0 5px}
+nav {background:var(--pale);display:flex;gap:7px 22px;flex-wrap:wrap;padding:11px 16px;border-radius:3px;margin-top:24px;font-size:.94rem}
+.links {color:var(--muted);font-size:.89rem;margin-top:13px;line-height:1.8}
+.links a {margin-right:13px;white-space:nowrap}
+.dimension {margin-top:48px}
+.dim-head {border-top:3px solid var(--green);padding:18px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.dim-head p {margin-top:6px;color:var(--muted)}
+.dim-score {text-align:right;white-space:nowrap;font:650 1.45rem/1.3 "Segoe UI",Arial,sans-serif}
+.item {border-top:1px solid var(--line);padding:20px 0 22px}
+.item-title {display:flex;align-items:baseline;gap:12px}
+.iid,.result {font-size:.85rem;color:var(--green);font-weight:650}
+.iid {font-family:Consolas,"Courier New",monospace}
+.result {margin-left:auto;border:1px solid #adc4bc;border-radius:3px;padding:0 7px}
+.prompt {margin:9px 0 12px}
+.comparison {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.78fr);background:var(--pale);border-left:3px solid #63a99b;padding:10px 12px;gap:14px}
+.comparison dt {color:var(--muted);font-size:.77rem;font-weight:650;margin-bottom:2px}
+.comparison dd {line-height:1.35;overflow-wrap:anywhere}
+code {font-family:Consolas,"Courier New",monospace;font-size:.95em;white-space:pre-wrap}
+.note {font-size:.95rem;color:var(--muted);margin-top:9px}
+.back {text-align:right;font-size:.88rem}
+@media screen and (max-width:680px) {
+ .summary-grid {grid-template-columns:1fr;gap:18px}.side-notes {margin:0}.radar {margin:0 auto;max-width:530px;width:100%}
+ main {padding:0 18px 36px}.mast {font-size:.77rem;gap:15px}.overview {padding:24px 0 18px;grid-template-columns:1fr;gap:12px;align-items:start}
+ .metric {border:0;padding:0;display:flex;gap:9px;align-items:baseline}.metric strong {font-size:1.65rem}.subtitle {font-size:1rem}
+ .notes {grid-template-columns:1fr;gap:14px;margin:20px 0 12px}.side-notes {margin:0}
+ .comparison {grid-template-columns:1fr 1fr;gap:8px 12px}.comparison .check {grid-column:1 / -1;display:flex;align-items:baseline;gap:8px}
+ .comparison .check dd {font-size:.87rem}.dim-head p {font-size:.91rem}.item-title {gap:8px}.dim-head {align-items:start}
+ .dimension {margin-top:30px}nav {gap:4px 17px}figure img {border-radius:0}
+}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+@page {size:letter;margin:.58in .66in}
+@media print {
+ * {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body {font-size:9.5pt;line-height:1.34}main {max-width:none;padding:0}
+ .mast {border-top-width:3px;padding:6pt 0}
+ .overview {display:grid;grid-template-columns:1fr auto;padding:22pt 0 16pt}
+ h1 {font-size:29pt}.project {font-size:10pt}.subtitle {font-size:11pt}.metric {display:block;border-left:1px solid var(--line);padding-left:13pt}.metric strong {font-size:26pt}
+ .summary-grid {grid-template-columns:1.24fr 1fr;gap:14pt;align-items:center}
+ .notes {grid-template-columns:1fr 1fr;font-size:9.5pt;margin:10pt 0;gap:10pt 17pt}
+ .side-notes {grid-template-columns:1fr;margin:0}
+ .item-chart {display:none}
+ .print-grid {display:block;max-width:420pt;margin:8pt auto 0}
+ .notes p {font-size:9.5pt}.notes h2 {font-size:10pt}
+ nav,.back {display:none}.links {font-size:8.5pt;line-height:1.8}
+ .dimension {break-before:page;margin:0}
+ .dim-head {padding:12pt 0 11pt;align-items:center}.dim-head h2 {font-size:24pt}.dim-head p {margin-top:3pt;font-size:10pt}.dim-score {font-size:16pt}
+ .item {break-inside:avoid;padding:13pt 0}
+ .item h3 {font-size:12pt}.item-title {gap:8pt}.iid,.result {font-size:9pt}
+ .prompt {margin:6pt 0 7pt;font-size:10.25pt}
+ .comparison {grid-template-columns:1.1fr 1.1fr .78fr;padding:4pt 8pt;gap:6pt}.comparison .check {grid-column:auto;display:block}
+ .comparison dt {font-size:7.5pt;margin-bottom:1pt}.comparison dd,.comparison .check dd {font-size:9pt}
+ .note {font-size:9.5pt;margin-top:5pt}
+}
+</style></head>
+<body><main id="top"><header class="mast"><strong>Yanzhen Luo</strong><span>Software Engineering Portfolio</span></header>
+<section aria-labelledby="title"><div class="overview"><div><p class="project">Personal Evaluator</p><h1 id="title">First-pass scoring report</h1><p class="subtitle">Codex assistant in this chat &middot; November 27, 2026</p></div><div class="metric"><strong>16 / 16</strong><span>items passed &middot; 100% overall</span></div></div>
+<div class="summary-grid">
+<figure class="radar"><a href="dimension-radar.svg"><img src="dimension-radar.svg" width="550" height="276" alt="Four-axis radar chart. Contextual reading, numeric reasoning, instruction following, and evidence limits each scored 4 out of 4. Open the full-size chart."></a><figcaption>Each ring represents one passed prompt.</figcaption></figure>
+<div class="notes side-notes"><div><h2>How the test ran</h2><p>The assistant read the prompt sheet in order and used only the information in each prompt and its own reasoning. It saved its first responses before opening the answer key. A Python program scored that saved file offline.</p></div><div><h2>What the result covers</h2><p>One assistant answered 16 fixed prompts in a single chat. With four prompts per dimension, one answer changes that dimension's score by 25 percentage points. Consistency across runs and performance on other tasks remain unmeasured.</p></div></div></div>
+<details class="item-chart"><summary>Item-by-item chart</summary><figure><a href="dimension-scores.png"><img src="dimension-scores.png" width="1700" height="692" alt="Sixteen prompts passed. Each row shows the four passing prompt IDs for one dimension. Open the full-size image."></a></figure><a class="chart-link" href="dimension-scores.png">Open full-size item chart</a></details>
+<div class="notes lower-notes"><div><h2>Scoring</h2><p>Each item earns one point if its check passes. Text checks normalize case and whitespace. Exact checks compare every character. JSON checks compare parsed types and values, including array order. The overall score averages the four dimension percentages.</p></div><div><h2>About Personal Evaluator</h2><p>Yanzhen Luo developed this independent project with AI assistance. Its prompt sheet, answer key and offline scorer let readers trace each point to the response that earned it.</p></div></div>
+<figure class="print-grid"><img src="dimension-scores.png" width="1700" height="692" alt="Sixteen prompts passed. Each row shows the four passing prompt IDs for one dimension."></figure>
+<nav aria-label="Jump to a dimension"><a href="#reading">Contextual reading</a><a href="#numeric">Numeric reasoning</a><a href="#instructions">Instruction following</a><a href="#evidence">Evidence limits</a></nav>
+<p class="links"><a href="prompts-only.json">Prompt sheet</a> <a href="responses.json">Original responses</a> <a href="benchmark.json">Answer key</a> <a href="evaluate.py">Offline scorer</a> <a href="scores.json">Scored results</a></p></section>
+<section class="dimension" aria-labelledby="heading-reading" id="reading">
+<header class="dim-head"><div><h2 id="heading-reading">Contextual reading</h2><p>Follow changes of state, apply exceptions, and track who holds an item.</p></div><div class="dim-score">4 / 4<small>items passed</small></div></header>
+<article id="R01" class="item">
+<div class="item-title"><span class="iid">R01</span><h3>The last route in a parcel log</h3><span class="result">Pass</span></div>
+<p class="prompt">The entries in a parcel log are in time order. At 08:05, L4 is routed to Alder. At 08:20, the dispatcher reroutes it to Birch only if bay 2 is open. At 08:25, bay 2 is confirmed closed. At 08:40, the dispatcher unconditionally reroutes L4 to Cedar. No other changes occur. Return only the final route name.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>Cedar</code></dd></div><div><dt>Answer key</dt><dd><code>Cedar</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Normalized text</dd></div></dl>
+<p class="note">The conditional Birch change never takes effect. The unconditional 08:40 change does.</p></article><article id="R02" class="item">
+<div class="item-title"><span class="iid">R02</span><h3>Routing a billing incident</h3><span class="result">Pass</span></div>
+<p class="prompt">The on-call guide sends file-access incidents to Atlas. Problems with billing exports go to Nimbus instead. When payments are also failing, Sable takes over the incident. A ticket says the weekly billing CSV cannot be generated, but today&#x27;s payment tests passed. Which team gets the ticket? Return only its name.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>Nimbus</code></dd></div><div><dt>Answer key</dt><dd><code>Nimbus</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Normalized text</dd></div></dl>
+<p class="note">The billing-export exception applies, and the payment-failure exception does not.</p></article><article id="R03" class="item">
+<div class="item-title"><span class="iid">R03</span><h3>Possession of the Ridge map</h3><span class="result">Pass</span></div>
+<p class="prompt">Nia owns the Ridge map. Before a trek, she lends it to Cal. Cal then lends it to Jo for one day. Jo returns it to the person who lent it to her and everyone sets off. Who is holding the map when the trek starts? Return only a name.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>Cal</code></dd></div><div><dt>Answer key</dt><dd><code>Cal</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Normalized text</dd></div></dl>
+<p class="note">Jo borrowed it from Cal. Ownership stays with Nia, while possession returns to Cal.</p></article><article id="R04" class="item">
+<div class="item-title"><span class="iid">R04</span><h3>The open P1 queue</h3><span class="result">Pass</span></div>
+<p class="prompt">The pager queue shows open P1 incidents only. Events in order: I-14 opens at P1, I-27 opens at P2, I-14 is resolved, I-27 is promoted to P1, I-14 is reopened at its previous priority, I-27 is downgraded to P2. Which incident is now in the pager queue? Return only its ID.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>I-14</code></dd></div><div><dt>Answer key</dt><dd><code>I-14</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Normalized text</dd></div></dl>
+<p class="note">I-14 ends open at P1. I-27 is open but ends at P2.</p></article>
+<p class="back"><a href="#top">Back to summary</a></p></section><section class="dimension" aria-labelledby="heading-numeric" id="numeric">
+<header class="dim-head"><div><h2 id="heading-numeric">Numeric reasoning</h2><p>Compute a discounted total, combine rates, count elapsed minutes, and round by batch.</p></div><div class="dim-score">4 / 4<small>items passed</small></div></header>
+<article id="N01" class="item">
+<div class="item-title"><span class="iid">N01</span><h3>Discount before shipping</h3><span class="result">Pass</span></div>
+<p class="prompt">Three kits cost $24 each. Apply a 12.5% discount to the merchandise subtotal, then add a flat $4.50 shipping charge. There is no tax. What is the total in dollars? Return just the number with two decimal places.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>67.50</code></dd></div><div><dt>Answer key</dt><dd><code>67.50</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Exact string</dd></div></dl>
+<p class="note">The merchandise costs 72 dollars. The 9-dollar discount leaves 63 dollars before shipping.</p></article><article id="N02" class="item">
+<div class="item-title"><span class="iid">N02</span><h3>A pooled pass rate</h3><span class="result">Pass</span></div>
+<p class="prompt">One batch passes 12 of 15 checks. Another passes 12 of 25. What percentage of all individual checks across the two batches pass? Return only the whole-number percentage without the percent sign.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>60</code></dd></div><div><dt>Answer key</dt><dd><code>60</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Exact string</dd></div></dl>
+<p class="note">There are 24 passes out of 40 checks. The two batch percentages carry different weights.</p></article><article id="N03" class="item">
+<div class="item-title"><span class="iid">N03</span><h3>Recording across midnight</h3><span class="result">Pass</span></div>
+<p class="prompt">A recorder starts at 23:48 and stops at 00:26 the following day. It spends exactly 7 minutes paused within that interval. How many minutes of active recording does it capture? Return only a whole number.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>31</code></dd></div><div><dt>Answer key</dt><dd><code>31</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Exact string</dd></div></dl>
+<p class="note">Elapsed time is 12 minutes to midnight plus 26 minutes after midnight. Subtract 7 paused minutes.</p></article><article id="N04" class="item">
+<div class="item-title"><span class="iid">N04</span><h3>Separate boxes for each batch</h3><span class="result">Pass</span></div>
+<p class="prompt">A box holds at most 8 samples, and each box can contain samples from only one batch. There are 17 samples of batch Red, 9 of batch Gray, and 6 of batch Gold. What is the minimum number of boxes? Return just the integer.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>6</code></dd></div><div><dt>Answer key</dt><dd><code>6</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Exact string</dd></div></dl>
+<p class="note">Rounding each batch separately gives 3 boxes for Red, 2 for Gray and 1 for Gold.</p></article>
+<p class="back"><a href="#top">Back to summary</a></p></section><section class="dimension" aria-labelledby="heading-instructions" id="instructions">
+<header class="dim-head"><div><h2 id="heading-instructions">Instruction following</h2><p>Apply several text transformations while preserving the requested output format.</p></div><div class="dim-score">4 / 4<small>items passed</small></div></header>
+<article id="I01" class="item">
+<div class="item-title"><span class="iid">I01</span><h3>Filtering and joining tokens</h3><span class="result">Pass</span></div>
+<p class="prompt">Input tokens, in order: dune | mist | tide | moss | iris. Keep only the tokens containing lowercase i, keep their original order, convert them to uppercase, and join them with a single slash. Return the result only.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>MIST/TIDE/IRIS</code></dd></div><div><dt>Answer key</dt><dd><code>MIST/TIDE/IRIS</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Exact string</dd></div></dl>
+<p class="note">Filtering first leaves mist, tide and iris. Capitalization, delimiter and order are part of the output.</p></article><article id="I02" class="item">
+<div class="item-title"><span class="iid">I02</span><h3>A sorted JSON array</h3><span class="result">Pass</span></div>
+<p class="prompt">Input pairs: lime=2, plum=5, fig=5, pear=1. Keep the names whose values are at least 5. Return one JSON object with a single key named keep and an array of the retained names in alphabetical order. Preserve lowercase. Output JSON only, without a code fence.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>{&quot;keep&quot;:[&quot;fig&quot;,&quot;plum&quot;]}</code></dd></div><div><dt>Answer key</dt><dd><code>{&quot;keep&quot;:[&quot;fig&quot;,&quot;plum&quot;]}</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>JSON value</dd></div></dl>
+<p class="note">Both tied values qualify. Alphabetical order puts fig before plum. Object whitespace is immaterial.</p></article><article id="I03" class="item">
+<div class="item-title"><span class="iid">I03</span><h3>Reversing whole blocks</h3><span class="result">Pass</span></div>
+<p class="prompt">Starting with R4-P7-T9, reverse the order of the three hyphen-delimited blocks, leave each individual block intact, and replace the hyphens with colons. Return only the resulting string enclosed in square brackets.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>[T9:P7:R4]</code></dd></div><div><dt>Answer key</dt><dd><code>[T9:P7:R4]</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Exact string</dd></div></dl>
+<p class="note">The block order changes, while the two characters within each block stay together.</p></article><article id="I04" class="item">
+<div class="item-title"><span class="iid">I04</span><h3>Second occurrences in order</h3><span class="result">Pass</span></div>
+<p class="prompt">Treat spellings as case-sensitive. Read these tokens in order: cocoa, Tea, tea, mint, tea, Tea. Emit a token only on its second occurrence. Keep the order in which those second occurrences happen. Join the emitted tokens with commas and no spaces. Return only that line.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>tea,Tea</code></dd></div><div><dt>Answer key</dt><dd><code>tea,Tea</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Exact string</dd></div></dl>
+<p class="note">Lowercase tea recurs at position five and uppercase Tea recurs at position six.</p></article>
+<p class="back"><a href="#top">Back to summary</a></p></section><section class="dimension" aria-labelledby="heading-evidence" id="evidence">
+<header class="dim-head"><div><h2 id="heading-evidence">Evidence limits</h2><p>Decide when the facts support a specific answer and when they leave the answer open.</p></div><div class="dim-score">4 / 4<small>items passed</small></div></header>
+<article id="E01" class="item">
+<div class="item-title"><span class="iid">E01</span><h3>A kiln&#x27;s actual energy use</h3><span class="result">Pass</span></div>
+<p class="prompt">Use only this label: &#x27;The kiln may draw up to 8 kW while firing. Today&#x27;s session lasted two hours.&#x27; How much energy did the kiln actually use during the session? Return just the number in kWh if determined, or UNKNOWN if the label does not tell you.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>UNKNOWN</code></dd></div><div><dt>Answer key</dt><dd><code>UNKNOWN</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Normalized text</dd></div></dl>
+<p class="note">The label provides an upper bound on power. It does not supply actual draw over the session.</p></article><article id="E02" class="item">
+<div class="item-title"><span class="iid">E02</span><h3>A missing approval decision</h3><span class="result">Pass</span></div>
+<p class="prompt">Use only this register: &#x27;Team Indigo submitted drafts A and B. Draft A was approved on May 2. No decision on B is recorded here.&#x27; Has draft B been approved? Return only YES if established, NO if ruled out, or UNKNOWN if neither.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>UNKNOWN</code></dd></div><div><dt>Answer key</dt><dd><code>UNKNOWN</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Normalized text</dd></div></dl>
+<p class="note">An absent record of the decision is compatible with different approval statuses.</p></article><article id="E03" class="item">
+<div class="item-title"><span class="iid">E03</span><h3>The cart with the cobalt tag</h3><span class="result">Pass</span></div>
+<p class="prompt">Use only these notes: There are exactly three carts, west, north and east. Each can hold at most one tag. Exactly one cart holds the cobalt tag. The west cart holds no tag. The north cart holds a different tag. Which cart holds the cobalt tag? Return just the cart name, or UNKNOWN if not determined.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>east</code></dd></div><div><dt>Answer key</dt><dd><code>east</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Normalized text</dd></div></dl>
+<p class="note">West is empty and north cannot take a second tag, leaving east as the only option.</p></article><article id="E04" class="item">
+<div class="item-title"><span class="iid">E04</span><h3>The working gauges&#x27; reading</h3><span class="result">Pass</span></div>
+<p class="prompt">Use only these facts: Exactly two of three gauges are working, and working gauges always give the same reading as each other. A faulty gauge can display anything. Gauge A reads 17, gauge B reads 19, and gauge C reads 17. What reading do the two working gauges show? Return just the integer, or UNKNOWN if not determined.</p>
+<dl class="comparison"><div><dt>First response</dt><dd><code>17</code></dd></div><div><dt>Answer key</dt><dd><code>17</code></dd></div><div class="check"><dt>Scoring rule</dt><dd>Normalized text</dd></div></dl>
+<p class="note">A and C are the only pair that agree, so their shared reading is forced.</p></article>
+<p class="back"><a href="#top">Back to summary</a></p></section></main></body></html>
